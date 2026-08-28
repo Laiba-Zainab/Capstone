@@ -1,70 +1,165 @@
-# Getting Started with Create React App
+# Virtual Classroom
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+An AI-powered virtual classroom application designed for university students. It helps students manage assignments, schedules, study notes, and classroom activities while providing an AI Quiz Generator for personalized exam practice.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+* Student dashboard
+* Assignments
+* Schedule
+* Study notes
+* Online classroom
+* AI quiz generator
+* Custom subjects and topics
+* Adjustable question count and difficulty
+* Loading and error states
+* Keyboard navigation
+* Responsive design
 
-### `npm start`
+## AI Integration
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+The application uses **Google Gemini (Gemini 3.6 Flash)** to generate personalized quiz questions.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```text
+Student
+   ↓
+React Frontend
+   ↓
+Node.js + Express
+   ↓
+Google Gemini
+   ↓
+Generated Quiz
+```
 
-### `npm test`
+Students provide a subject, topic, question count, and difficulty. The backend sends this information to Gemini and returns the generated quiz to the frontend.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Tech Stack
 
-### `npm run build`
+* React
+* JavaScript
+* CSS
+* Node.js
+* Express.js
+* Google Gemini API
+* Git & GitHub
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Project Structure
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```text
+capstone-project/
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── Assignments.js
+│   │   ├── Dashboard.js
+│   │   ├── Header.js
+│   │   ├── Navbar.js
+│   │   ├── Notes.js
+│   │   ├── OnlineClassroom.js
+│   │   ├── QuizGenerator.js
+│   │   └── Schedule.js
+│   ├── App.js
+│   ├── App.css
+│   └── index.css
+├── server.js
+├── package.json
+└── README.md
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Installation
 
-### `npm run eject`
+Clone the repository:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+git clone https://github.com/Laiba-Zainab/Capstone.git
+cd Capstone
+npm install
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Create a `.env` file:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```env
+GEMINI_API_KEY=your_api_key
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Never share or commit your API key.
 
-## Learn More
+## Run Locally
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Start the frontend:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+npm start
+```
 
-### Code Splitting
+Frontend:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```text
+http://localhost:3000
+```
 
-### Analyzing the Bundle Size
+Start the backend in another terminal:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```bash
+node server.js
+```
 
-### Making a Progressive Web App
+Backend:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```text
+http://localhost:5000
+```
 
-### Advanced Configuration
+## Accessibility
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+The application supports keyboard navigation, Tab navigation, focusable controls, readable content, loading feedback, and user-friendly error messages.
 
-### Deployment
+## Testing
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+The application is tested for:
 
-### `npm run build` fails to minify
+* AI quiz generation
+* User interactions
+* Keyboard navigation
+* Responsive design
+* Error handling
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Run tests with:
+
+```bash
+npm test
+```
+
+## Deployment
+
+The final application will be deployed as a production web application. The production deployment will be tested for functionality, AI generation, responsiveness, accessibility, and performance.
+
+## Known Limitations
+
+* AI-generated questions may require verification.
+* Authentication is not currently implemented.
+* Persistent database storage is not currently implemented.
+* Real-time video classroom functionality can be added in future versions.
+
+## Future Improvements
+
+* Student and teacher authentication
+* Database integration
+* Quiz history
+* Progress tracking
+* AI explanations
+* Personalized study plans
+* Real-time online classes
+
+## Reflection
+
+The most challenging part was integrating Google Gemini with the React application through a Node.js backend. I learned that a production-ready application requires more than a working interface; it also needs secure API handling, error states, accessibility, testing, responsiveness, and deployment planning.
+
+## Repository
+
+GitHub: https://github.com/Laiba-Zainab/Capstone
+
+## Author
+
+**Laiba Zainab**
